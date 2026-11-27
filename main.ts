@@ -9,9 +9,14 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const LINE =
-  "Based on your browsing history, I calculate a 97.3% compatibility. " +
-  "Please hold still while I update your preferences.";
+const SETUP =
+  "Based on your browsing history, I calculate a 97.3% compatibility.";
+const PUNCH = "Please hold still while I update your preferences.";
+
+// One line, two beats: the machine states its verdict, then treats
+// the person as a settings panel. Joined with a single space so the
+// entry stays one line and inside the 140-character gate.
+const LINE = `${SETUP} ${PUNCH}`;
 
 // The gate allows 1 to 140 characters; refuse to write an entry that
 // would be invalid rather than shipping a line the scorer rejects.
